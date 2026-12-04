@@ -2,7 +2,7 @@
 // (set in global.css). TEST stand-ins: Archivo (display) and Familjen Grotesk (text).
 // The other two faces are loaded only so /_dev/tokens can show the shortlist from
 // research section 11. They are not preloaded. Part 11 removes any face not chosen.
-import { Archivo, Big_Shoulders_Display, Familjen_Grotesk, Fraunces } from 'next/font/google';
+import { Archivo, Big_Shoulders, Familjen_Grotesk, Fraunces } from 'next/font/google';
 
 export const archivo = Archivo({
   subsets: ['latin'],
@@ -17,7 +17,7 @@ export const familjen = Familjen_Grotesk({
   display: 'swap',
 });
 
-export const bigShoulders = Big_Shoulders_Display({
+export const bigShoulders = Big_Shoulders({
   subsets: ['latin'],
   variable: '--font-big-shoulders',
   display: 'swap',

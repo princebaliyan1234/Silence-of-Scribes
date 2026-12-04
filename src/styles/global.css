@@ -1,0 +1,107 @@
+/*
+  global.css: reset, font variables, ground variables.
+  Frozen after Part 1. No raw lengths other than 1px and 2px lines. No raw colors.
+*/
+
+:root {
+  /* Fonts are loaded in one place (src/styles/fonts.ts) and used only through these two. */
+  /* TEST stand-ins until the owner decides the pair from /_dev/tokens. */
+  --font-display: var(--font-archivo), sans-serif;
+  --font-text: var(--font-familjen), sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-text);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  appearance: none;
+}
+
+:focus-visible {
+  outline: var(--line) solid currentColor;
+  outline-offset: var(--s1);
+}
+
+/* A ground sets the page color and the ink color for everything inside it. */
+[data-ground='black'] {
+  --bg: var(--black);
+  --fg: var(--white);
+}
+
+[data-ground='white'] {
+  --bg: var(--white);
+  --fg: var(--black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

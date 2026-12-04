@@ -1,0 +1,34 @@
+.stub {
+  border: var(--hairline) dashed currentColor;
+  padding: var(--space-cell);
+  max-width: var(--measure-body);
+}
+
+.id {
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  line-height: var(--lh-h2);
+  margin-bottom: var(--space-paragraph);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  gap: var(--space-group) var(--space-paragraph);
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.slots {
+  margin-top: var(--space-paragraph);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-group) var(--space-label);
+}
+
+.slots li {
+  border: var(--hairline) solid currentColor;
+  padding: var(--space-group);
+}

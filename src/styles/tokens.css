@@ -1,0 +1,105 @@
+/*
+  tokens.css: the one scale for space and type (research section 6, build plan 3.3).
+
+  This is the ONLY file where raw lengths and hex colors may appear.
+  Everything else uses these variables. Stylelint enforces this.
+
+  Frozen after Part 1. Changes go through a change request in the log.
+
+  Breakpoints (media queries cannot use variables, so they are written out):
+    1280px and up   side margin S6
+    768 to 1279px   side margin S4
+    below 768px     side margin S3, type steps from S4 up move down one step,
+                    named space variables from S6 up move down one step
+*/
+
+:root {
+  /* ---- The scale: base 8, Fibonacci multiples (1, 2, 3, 5, 8, 13, 21, 34) ---- */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 40px;
+  --s5: 64px;
+  --s6: 104px;
+  --s7: 168px;
+  --s8: 272px;
+
+  /* ---- Lines. These are lines, not gaps. ---- */
+  --hairline: 1px;
+  --line: 2px;
+
+  /* ---- Type steps (the same steps as space) ---- */
+  --t-body: var(--s2);      /* body, labels, captions */
+  --t-lead: var(--s3);      /* lead text, card headings */
+  --t-h3: var(--s4);
+  --t-h2: var(--s5);
+  --t-h1: var(--s6);
+  --t-display: var(--s7);
+  --t-mega: var(--s8);      /* giant numerals and one-word screens only */
+
+  /* ---- Line spacing, by role (S6-S8: 0.95, S4-S5: 1.05, S3: 1.25, S2: 1.5) ---- */
+  --lh-mega: 0.95;
+  --lh-display: 0.95;
+  --lh-h1: 0.95;
+  --lh-h2: 1.05;
+  --lh-h3: 1.05;
+  --lh-lead: 1.25;
+  --lh-body: 1.5;
+
+  /* ---- Line length ---- */
+  --measure-body: 60ch;     /* S2 body text, about 60 characters */
+  --measure-lead: 45ch;     /* S3 lead text, about 45 characters */
+
+  /* ---- Grid: twelve columns, gutter S3, design width 1440 ---- */
+  --columns: 12;
+  --design-width: 1440px;
+  --gutter: var(--s3);
+  --margin: var(--s6);      /* side margin from 1280px up */
+
+  /* ---- Named space, from the relationship ladder (research 6.4) ---- */
+  --space-group: var(--s1);           /* inside a group, icon to text */
+  --space-label: var(--s2);           /* label to headline */
+  --space-paragraph: var(--s3);       /* paragraph to paragraph, list item to list item */
+  --space-cell: var(--s4);            /* inside a card or cell */
+  --space-heading: var(--s5);         /* headline to its content */
+  --space-block-tight: var(--s5);     /* block to block inside one section */
+  --space-block-open: var(--s6);      /* block to block inside one section, open */
+  --space-section-tight: var(--s6);   /* section to section, tight change */
+  --space-section-open: var(--s7);    /* section to section, open change */
+  --space-focal: var(--s7);           /* the open side of a focal point, at least */
+  --space-entry: var(--s8);           /* the opening space on the entry and hero screens */
+
+  /* ---- Colors: four, each flat, each with one job. TEST values until the owner decides. ---- */
+  --black: #0a0a0a;         /* TEST value */
+  --white: #ffffff;         /* TEST value */
+  --green: #d5ff02;         /* TEST value, reference only (Design Pickle) */
+  --blue-test-a: #2c3aff;   /* TEST value, reference only (Design Pickle) */
+  --blue-test-b: #4d5bff;   /* TEST value, a lighter option so blue holds on black as well as white */
+  --blue: var(--blue-test-a);
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --margin: var(--s4);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --margin: var(--s3);
+
+    /* type steps from S4 up move down one step */
+    --t-h3: var(--s3);
+    --t-h2: var(--s4);
+    --t-h1: var(--s5);
+    --t-display: var(--s6);
+    --t-mega: var(--s7);
+
+    /* named space from S6 up moves down one step. Nothing goes below S1, no step is skipped. */
+    --space-block-open: var(--s5);
+    --space-section-tight: var(--s5);
+    --space-section-open: var(--s6);
+    --space-focal: var(--s6);
+    --space-entry: var(--s7);
+  }
+}

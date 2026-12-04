@@ -1,0 +1,11 @@
+.bar {
+  padding: var(--space-label) var(--margin);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-paragraph);
+}

@@ -1,0 +1,31 @@
+.crowd {
+  background: var(--bg);
+  color: var(--fg);
+  padding: var(--space-label);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  margin-top: var(--space-label);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-group);
+  margin-top: var(--space-label);
+}
+
+.covers {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.thumbnails {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid img {
+  width: 100%;
+  height: auto;
+}

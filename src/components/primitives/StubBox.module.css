@@ -1,0 +1,23 @@
+.box {
+  border: var(--hairline) dashed currentColor;
+  padding: var(--space-label);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+}
+
+.name {
+  display: block;
+  font-weight: 700;
+}
+
+.props {
+  margin-top: var(--space-group);
+}
+
+.props li {
+  overflow-wrap: anywhere;
+}
+
+.children {
+  margin-top: var(--space-label);
+}

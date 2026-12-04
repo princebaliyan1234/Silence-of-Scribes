@@ -13,7 +13,10 @@ for (const file of files) {
   const expectReject = file.startsWith('bad-');
   const res = spawnSync('npx', ['stylelint', '--config', '.stylelintrc.json', join(dir, file)], {
     encoding: 'utf8',
+    shell: true,
   });
+
+    if (res.status === null) { console.error('could not run stylelint:', res.error); process.exit(1); }
   const rejected = res.status !== 0;
   const ok = rejected === expectReject;
   if (!ok) failed += 1;

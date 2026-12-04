@@ -150,3 +150,54 @@ For the next part:
 - `markers.ts` is the only place marker strings are made. Part 10 replaces the `markers(...)` calls with real strings and keeps the slot names.
 - proof.ts: show an item only when `verified` is true. artwork.ts: real files change `src` and drop `placeholder`; no component changes.
 - Dev pages exist only under `npm run dev` (or SOS_DEV_PAGES=1). Each part adds its showcase under src/app/%5Fdev/<name>/ (folder name `%5Fdev`, URL /_dev/<name>).
+
+## Entry P1-02: Part 1 Foundation, fixes after first run, 4 December 2026
+
+Revises: P1-01
+ID: owner and planning chat (commands run on the owner's Windows machine)
+Branch: fix/p1-font-name, merged to main as pull request #2
+Status: done
+
+Built:
+- No new features. Three fixes and the first install, so Part 1 now passes every check on the owner's machine.
+
+Files created, changed, deleted:
+- src/styles/fonts.ts: changed
+- scripts/lint-selftest.mjs: changed
+- package-lock.json: created
+- public/assets/placeholder/cover-2x3.svg: deleted by mistake, then restored (no net change)
+- next-env.d.ts: not changed (see below)
+
+What changed, from and to:
+- src/styles/fonts.ts: imported and used `Big_Shoulders_Display` from next/font/google -> imports and uses `Big_Shoulders`. Reason: the old name does not exist in Next 15.5.29, so `npm run typecheck` failed with TS2305. Google renamed the family to "Big Shoulders".
+- scripts/lint-selftest.mjs: started Stylelint with spawnSync('npx', ...) and no shell -> the same call with `shell: true`, plus a line that stops with an error message if Stylelint could not start. Reason: on Windows npx is npx.cmd, so the call failed to start and the script read that as "rejected". Every bad fixture looked correct by accident, and good.css failed. After the change all ten fixtures behave as expected: nine rejected, good.css passed. Node prints a harmless DEP0190 deprecation warning because of shell: true.
+- package-lock.json: did not exist -> created by the first `npm install` (Node v26.14.0, npm 11.21.3) and committed. Reason: reproducible installs for every ID.
+- public/assets/placeholder/cover-2x3.svg: deleted in the GitHub web editor (commit 84f7c24) -> restored by revert commit 3da7b36. No net change. Reason: the owner deleted it by mistake. No file is to be edited on the GitHub website from now on.
+- next-env.d.ts: `next build` rewrites it on every run -> left uncommitted and restored with `git restore next-env.d.ts`. Reason: its change is build noise.
+
+Decisions made (within this plan):
+- Colors and fonts stay as the TEST values from P1-01 (blue A #2c3aff is the default, blue B #4d5bff is available, green #d5ff02, fonts Archivo and Familjen Grotesk). The owner reported the pages as fine and chose to change them later if needed. A later change is a Revises entry that edits src/styles/tokens.css and src/styles/fonts.ts.
+- The open questions of P1-01 are treated as accepted by default: E0 ground stays black, the first-visit gate appears only on `/`, and GSAP with ScrollTrigger is final.
+
+Differences from the research document: none
+
+Questions for the owner:
+- npm audit reports 2 vulnerabilities (1 moderate, 1 high). Not examined yet. To be checked in Part 11. Do not run `npm audit fix --force`.
+- Blue A measures 2.98:1 on black. Keep it, or switch to blue B (4.01:1 on black, 4.93:1 on white)?
+- Which of the four font pairs? (Big Shoulders may be dropped. The first build also printed "Failed to find font override values for font Big Shoulders", a harmless warning that did not appear on the second build.)
+
+Change requests (frozen files): none
+
+Checks run (owner's Windows machine, Node v26.14.0, npm 11.21.3, Git 2.56.1):
+- npm run typecheck: pass (after the fonts.ts fix)
+- npm run lint: pass
+- npm run lint:css: pass
+- npm run lint:selftest: pass (after the Windows fix)
+- npm run build: pass, routes /, /covers, /thumbnails, /_dev/tokens
+- npm run check on main after the merge: pass
+- Pages opened in a browser by the owner: reported fine. No screenshots were taken. npm run shot has not been run on Windows.
+
+For the next part:
+- The owner works on Windows in PowerShell. Do not add scripts that need bash.
+- Every note under "For the next part" in P1-01 still applies, including the primitive props, the import paths and the folder ownership.
+- Run `git restore next-env.d.ts` before committing if `next build` has changed it.

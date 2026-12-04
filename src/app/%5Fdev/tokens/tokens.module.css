@@ -1,0 +1,205 @@
+.page {
+  background: var(--black);
+  color: var(--white);
+}
+
+.section {
+  background: var(--bg);
+  color: var(--fg);
+  padding: var(--space-section-tight) var(--margin);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+  margin-bottom: var(--space-heading);
+}
+
+.note {
+  max-width: var(--measure-body);
+}
+
+/* ---- scale ---- */
+
+.scale,
+.named,
+.types {
+  display: grid;
+  gap: var(--space-paragraph);
+}
+
+.scaleRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 8fr);
+  gap: var(--space-paragraph);
+  align-items: center;
+}
+
+.bar {
+  display: block;
+  height: var(--s2);
+  background: var(--fg);
+  max-width: 100%;
+}
+
+.namedRow {
+  display: grid;
+  grid-template-columns: 3fr 1fr 5fr;
+  gap: var(--space-paragraph);
+  border-top: var(--hairline) solid currentColor;
+  padding-top: var(--space-group);
+}
+
+/* ---- type ---- */
+
+.typeRow {
+  border-top: var(--hairline) solid currentColor;
+  padding-top: var(--space-label);
+  overflow: hidden;
+}
+
+.typeMeta {
+  margin-bottom: var(--space-label);
+}
+
+.typeSample {
+  font-family: var(--font-display);
+  font-weight: 800;
+  margin: 0;
+}
+
+/* ---- colors ---- */
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--gutter);
+}
+
+.swatch {
+  display: grid;
+  gap: var(--space-group);
+  align-content: start;
+}
+
+.chip {
+  display: block;
+  height: var(--s6);
+  border: var(--hairline) solid currentColor;
+}
+
+.sampleText {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  line-height: var(--lh-h3);
+  font-weight: 800;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: var(--design-width);
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: var(--space-label);
+  border-top: var(--hairline) solid currentColor;
+}
+
+/* ---- buttons: local to this page, Part 2 builds the real Button ---- */
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-paragraph);
+}
+
+.button {
+  display: inline-block;
+  padding: var(--space-label) var(--space-cell);
+  border: var(--line) solid var(--fg);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.buttonMain {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+
+.buttonBlack {
+  background: var(--black);
+  color: var(--white);
+}
+
+.buttonWhite {
+  background: var(--white);
+  color: var(--black);
+}
+
+.blues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+}
+
+.blueOption {
+  display: grid;
+  gap: var(--space-label);
+  align-content: start;
+}
+
+/* ---- font pairs ---- */
+
+.pairs {
+  display: grid;
+  gap: var(--space-block-tight);
+}
+
+.pair {
+  border-top: var(--hairline) solid currentColor;
+  padding-top: var(--space-label);
+}
+
+.pairName {
+  margin-bottom: var(--space-label);
+}
+
+.pairDisplay {
+  font-family: var(--pair-display), sans-serif;
+  font-weight: var(--pair-weight);
+  font-stretch: var(--pair-stretch);
+  font-size: var(--t-h1);
+  line-height: var(--lh-h1);
+  margin-bottom: var(--space-paragraph);
+  overflow-wrap: anywhere;
+}
+
+.pairText {
+  font-family: var(--pair-text), sans-serif;
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  max-width: var(--measure-body);
+}
+
+@media (max-width: 767px) {
+  .swatches {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .blues {
+    grid-template-columns: 1fr;
+  }
+
+  .scaleRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 4fr);
+  }
+
+  .namedRow {
+    grid-template-columns: 1fr;
+  }
+}

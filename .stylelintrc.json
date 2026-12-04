@@ -1,0 +1,61 @@
+{
+  "rules": {
+    "property-disallowed-list": [
+      "border-radius",
+      "/^border-(top|bottom)-(left|right)-radius$/",
+      "/^border-(start|end)-(start|end)-radius$/",
+      "box-shadow",
+      "text-shadow",
+      "backdrop-filter",
+      "-webkit-backdrop-filter"
+    ],
+    "declaration-property-value-disallowed-list": {
+      "/.*/": [
+        "/gradient/i",
+        "/\\bblur\\(/i",
+        "/drop-shadow\\(/i",
+        "/(?<![\\w.#-])(?!(?:1|2)px\\b)\\d*\\.?\\d+px\\b/i"
+      ]
+    },
+    "unit-allowed-list": [
+      "px",
+      "%",
+      "vw",
+      "vh",
+      "svh",
+      "dvh",
+      "lvh",
+      "vmin",
+      "vmax",
+      "fr",
+      "s",
+      "ms",
+      "deg"
+    ],
+    "color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": [
+      "rgb",
+      "rgba",
+      "hsl",
+      "hsla",
+      "hwb",
+      "lab",
+      "lch",
+      "oklab",
+      "oklch",
+      "color",
+      "color-mix"
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/tokens.css"],
+      "rules": {
+        "declaration-property-value-disallowed-list": null,
+        "unit-allowed-list": null,
+        "color-no-hex": null
+      }
+    }
+  ]
+}

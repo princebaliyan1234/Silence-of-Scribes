@@ -1,0 +1,1 @@
+.a { padding: var(--s3) var(--margin); border: 1px solid currentColor; outline: 2px solid var(--green); margin: 0; width: 50%; min-height: 100svh; background: var(--black); }
